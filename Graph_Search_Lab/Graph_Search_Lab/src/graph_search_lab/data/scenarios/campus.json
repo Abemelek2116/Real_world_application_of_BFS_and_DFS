@@ -1,0 +1,28 @@
+{
+  "id": "campus",
+  "name": "MIT Campus Network",
+  "subtitle": "Campus walking connections",
+  "description": "A teaching model based on the seven named locations and eight connections in the supplied MIT Campus Navigator project. It is a graph demonstration, not a surveyed or turn-by-turn campus map.",
+  "context_note": "Inspired by the source repository. Locations and links are retained; the schematic positions are for visualization only.",
+  "nodes": [
+    {"id": "main", "name": "MIT Main Academic Area", "kind": "Academic", "x": 0.45, "y": 0.43},
+    {"id": "dorm", "name": "MIT Dormitory", "kind": "Residence", "x": 0.83, "y": 0.09},
+    {"id": "classrooms", "name": "Class Rooms", "kind": "Academic", "x": 0.12, "y": 0.88},
+    {"id": "central", "name": "Central Road Junction", "kind": "Junction", "x": 0.49, "y": 0.63},
+    {"id": "east", "name": "Eastern Building Area", "kind": "Building area", "x": 0.76, "y": 0.48},
+    {"id": "south", "name": "Southern Building Area", "kind": "Building area", "x": 0.72, "y": 0.86},
+    {"id": "north", "name": "Northern Road Junction", "kind": "Junction", "x": 0.59, "y": 0.24}
+  ],
+  "edges": [
+    ["main", "central"],
+    ["main", "east"],
+    ["main", "north"],
+    ["dorm", "north"],
+    ["classrooms", "central"],
+    ["central", "south"],
+    ["central", "east"],
+    ["east", "south"]
+  ],
+  "default_start": "dorm",
+  "default_goal": "classrooms"
+}

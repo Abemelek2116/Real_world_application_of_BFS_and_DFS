@@ -1,0 +1,157 @@
+{
+  "id": "warehouse",
+  "name": "Warehouse Aisle Grid",
+  "subtitle": "A robot moving between aisle intersections",
+  "description": "A grid-style warehouse layout. Each node represents an aisle intersection or operational point, and each edge represents a permitted direct connection.",
+  "context_note": "Illustrative grid with a dead-end spur. It is designed to show how DFS explores a branch and then backtracks. Real robot navigation must also consider obstacles, one-way aisles, safety zones, and measured travel costs.",
+  "nodes": [
+    {
+      "id": "dock",
+      "name": "Loading Dock",
+      "kind": "Start point",
+      "x": 0.08,
+      "y": 0.13
+    },
+    {
+      "id": "a1",
+      "name": "Aisle A1",
+      "kind": "Aisle junction",
+      "x": 0.31,
+      "y": 0.13
+    },
+    {
+      "id": "a2",
+      "name": "Aisle A2",
+      "kind": "Aisle junction",
+      "x": 0.55,
+      "y": 0.13
+    },
+    {
+      "id": "a3",
+      "name": "Aisle A3",
+      "kind": "Aisle junction",
+      "x": 0.79,
+      "y": 0.13
+    },
+    {
+      "id": "b1",
+      "name": "Aisle B1",
+      "kind": "Aisle junction",
+      "x": 0.31,
+      "y": 0.38
+    },
+    {
+      "id": "b2",
+      "name": "Aisle B2",
+      "kind": "Aisle junction",
+      "x": 0.55,
+      "y": 0.38
+    },
+    {
+      "id": "b3",
+      "name": "Aisle B3",
+      "kind": "Aisle junction",
+      "x": 0.79,
+      "y": 0.38
+    },
+    {
+      "id": "c1",
+      "name": "Aisle C1",
+      "kind": "Aisle junction",
+      "x": 0.31,
+      "y": 0.63
+    },
+    {
+      "id": "c2",
+      "name": "Aisle C2",
+      "kind": "Aisle junction",
+      "x": 0.55,
+      "y": 0.63
+    },
+    {
+      "id": "c3",
+      "name": "Aisle C3",
+      "kind": "Aisle junction",
+      "x": 0.79,
+      "y": 0.63
+    },
+    {
+      "id": "pack",
+      "name": "Packing Area",
+      "kind": "Work area",
+      "x": 0.31,
+      "y": 0.88
+    },
+    {
+      "id": "dispatch",
+      "name": "Dispatch Bay",
+      "kind": "Destination",
+      "x": 0.79,
+      "y": 0.88
+    }
+  ],
+  "edges": [
+    [
+      "dock",
+      "a1"
+    ],
+    [
+      "a1",
+      "a2"
+    ],
+    [
+      "a2",
+      "a3"
+    ],
+    [
+      "a1",
+      "b1"
+    ],
+    [
+      "a2",
+      "b2"
+    ],
+    [
+      "a3",
+      "b3"
+    ],
+    [
+      "b1",
+      "b2"
+    ],
+    [
+      "b2",
+      "b3"
+    ],
+    [
+      "b1",
+      "c1"
+    ],
+    [
+      "b2",
+      "c2"
+    ],
+    [
+      "b3",
+      "c3"
+    ],
+    [
+      "c1",
+      "pack"
+    ],
+    [
+      "c1",
+      "c2"
+    ],
+    [
+      "c2",
+      "c3"
+    ],
+    [
+      "c3",
+      "dispatch"
+    ]
+  ],
+  "default_start": "dock",
+  "default_goal": "dispatch"
+}

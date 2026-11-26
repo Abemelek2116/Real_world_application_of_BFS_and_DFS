@@ -1,0 +1,30 @@
+{
+  "id": "metro",
+  "name": "City Metro Network",
+  "subtitle": "Stations and interchange connections",
+  "description": "A simplified urban rail network for studying station-to-station search. It resembles the structure of a real transit network, but it is not an official city map or a source of live service information.",
+  "context_note": "Training scenario only. BFS minimizes the number of station-to-station links, not travel time, fares, or walking distance.",
+  "nodes": [
+    {"id": "west", "name": "West Terminal", "kind": "Terminal", "x": 0.08, "y": 0.48},
+    {"id": "market", "name": "Market Square", "kind": "Station", "x": 0.27, "y": 0.29},
+    {"id": "museum", "name": "Museum District", "kind": "Station", "x": 0.28, "y": 0.72},
+    {"id": "central", "name": "Central Interchange", "kind": "Interchange", "x": 0.49, "y": 0.49},
+    {"id": "university", "name": "University", "kind": "Station", "x": 0.67, "y": 0.21},
+    {"id": "stadium", "name": "Stadium", "kind": "Station", "x": 0.69, "y": 0.72},
+    {"id": "hospital", "name": "Hospital", "kind": "Station", "x": 0.88, "y": 0.47},
+    {"id": "airport", "name": "Airport Connector", "kind": "Terminal", "x": 0.91, "y": 0.88}
+  ],
+  "edges": [
+    ["west", "market"],
+    ["west", "museum"],
+    ["market", "central"],
+    ["museum", "central"],
+    ["central", "university"],
+    ["central", "stadium"],
+    ["university", "hospital"],
+    ["stadium", "hospital"],
+    ["hospital", "airport"]
+  ],
+  "default_start": "west",
+  "default_goal": "airport"
+}
